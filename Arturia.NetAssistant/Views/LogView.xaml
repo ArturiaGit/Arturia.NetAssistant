@@ -1,0 +1,8 @@
+<UserControl x:Class="Arturia.NetAssistant.Views.LogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock FontSize="24" FontWeight="SemiBold" Text="通信日志" />
+        <TextBlock Margin="0,8,0,0" Foreground="#5F6368" Text="等待通信记录" />
+    </StackPanel>
+</UserControl>

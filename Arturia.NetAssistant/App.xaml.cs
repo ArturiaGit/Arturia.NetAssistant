@@ -1,12 +1,32 @@
-﻿using System.Configuration;
-using System.Data;
+using Arturia.NetAssistant.ViewModels;
+using Arturia.NetAssistant.Views;
+using Prism.DryIoc;
+using Prism.Ioc;
+using Prism.Navigation.Regions;
 using System.Windows;
 
 namespace Arturia.NetAssistant;
 
-/// <summary>
-/// Interaction logic for App.xaml
-/// </summary>
-public partial class App : Application
+public partial class App : PrismApplication
 {
+    protected override Window CreateShell()
+    {
+        return Container.Resolve<MainWindow>();
+    }
+
+    protected override void RegisterTypes(IContainerRegistry containerRegistry)
+    {
+        containerRegistry.Register<ShellViewModel>();
+        containerRegistry.RegisterForNavigation<TcpClientView>();
+        containerRegistry.RegisterForNavigation<TcpServerView>();
+        containerRegistry.RegisterForNavigation<UdpView>();
+        containerRegistry.RegisterForNavigation<LogView>();
+    }
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        Container.Resolve<IRegionManager>()
+            .RequestNavigate(ShellViewModel.ContentRegionName, nameof(TcpClientView));
+    }
 }
