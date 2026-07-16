@@ -3,35 +3,40 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True">
-    <Grid>
+    <Grid Margin="32">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <DockPanel Margin="0,0,0,16">
-            <TextBlock VerticalAlignment="Center"
-                       FontSize="24"
-                       FontWeight="SemiBold"
-                       Text="通信日志" />
-            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+        <Grid Margin="0,0,0,22">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Style="{StaticResource PageCaptionStyle}" Text="记录" />
+                <TextBlock Style="{StaticResource PageTitleStyle}" Text="通信日志" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
                 <Button Margin="0,0,8,0"
                         Command="{Binding CopyCommand}"
-                        Content="复制内容" />
-                <Button Command="{Binding ClearCommand}" Content="清空日志" />
+                        Content="复制内容"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                <Button Command="{Binding ClearCommand}"
+                        Content="清空日志"
+                        Style="{StaticResource SecondaryButtonStyle}" />
             </StackPanel>
-        </DockPanel>
+        </Grid>
 
         <DataGrid Grid.Row="1"
-                  AutoGenerateColumns="False"
-                  CanUserAddRows="False"
-                  IsReadOnly="True"
                   ItemsSource="{Binding Entries}"
-                  SelectedItem="{Binding SelectedEntry}">
+                  SelectedItem="{Binding SelectedEntry}"
+                  Style="{StaticResource LogGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Width="150" Binding="{Binding Timestamp, StringFormat=HH:mm:ss.fff}" Header="时间" />
-                <DataGridTextColumn Width="80" Binding="{Binding Protocol}" Header="协议" />
-                <DataGridTextColumn Width="80" Binding="{Binding Direction}" Header="方向" />
+                <DataGridTextColumn Width="132" Binding="{Binding Timestamp, StringFormat=HH:mm:ss.fff}" Header="时间" />
+                <DataGridTextColumn Width="72" Binding="{Binding Protocol}" ElementStyle="{StaticResource LogProtocolTextStyle}" Header="协议" />
+                <DataGridTextColumn Width="72" Binding="{Binding Direction}" ElementStyle="{StaticResource LogDirectionTextStyle}" Header="方向" />
                 <DataGridTextColumn Width="180" Binding="{Binding Endpoint}" Header="端点" />
                 <DataGridTextColumn Width="*" Binding="{Binding Content}" Header="内容" />
             </DataGrid.Columns>

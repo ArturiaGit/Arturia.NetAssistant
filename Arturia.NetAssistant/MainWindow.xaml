@@ -8,41 +8,57 @@
         MinWidth="900"
         MinHeight="600"
         WindowStartupLocation="CenterScreen">
-    <Grid Background="#F7F8FA">
+    <Grid Background="{StaticResource CanvasBrush}">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="208" />
+            <ColumnDefinition Width="224" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <Border Background="#202124" Padding="16">
-            <DockPanel>
+        <Border Background="{StaticResource NavigationBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,1,0">
+            <DockPanel Margin="10,16">
                 <TextBlock DockPanel.Dock="Top"
-                           Margin="8,4,8,24"
-                           FontSize="20"
+                           Margin="12,6,12,22"
+                           FontSize="16"
                            FontWeight="SemiBold"
-                           Foreground="White"
                            Text="NetAssistant" />
+                <TextBlock DockPanel.Dock="Bottom"
+                           Margin="12,12,12,2"
+                           FontSize="11"
+                           Foreground="{StaticResource SecondaryTextBrush}"
+                           Text="本地网络调试工具" />
                 <StackPanel>
-                    <Button Margin="0,0,0,8"
-                            Command="{Binding NavigateCommand}"
-                            CommandParameter="TcpClientView"
-                            Content="TCP 客户端" />
-                    <Button Margin="0,0,0,8"
-                            Command="{Binding NavigateCommand}"
-                            CommandParameter="TcpServerView"
-                            Content="TCP 服务端" />
-                    <Button Margin="0,0,0,8"
-                            Command="{Binding NavigateCommand}"
-                            CommandParameter="UdpView"
-                            Content="UDP 通信" />
-                    <Button Command="{Binding NavigateCommand}"
-                            CommandParameter="LogView"
-                            Content="通信日志" />
+                    <RadioButton Command="{Binding NavigateCommand}"
+                                 CommandParameter="TcpClientView"
+                                 GroupName="Navigation"
+                                 IsChecked="True"
+                                 Style="{StaticResource NavigationItemStyle}">
+                        <StackPanel Orientation="Horizontal"><TextBlock Width="22" FontFamily="Segoe Fluent Icons" Text="&#xE756;" /><TextBlock Text="TCP 客户端" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton Command="{Binding NavigateCommand}"
+                                 CommandParameter="TcpServerView"
+                                 GroupName="Navigation"
+                                 Style="{StaticResource NavigationItemStyle}">
+                        <StackPanel Orientation="Horizontal"><TextBlock Width="22" FontFamily="Segoe Fluent Icons" Text="&#xE895;" /><TextBlock Text="TCP 服务端" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton Command="{Binding NavigateCommand}"
+                                 CommandParameter="UdpView"
+                                 GroupName="Navigation"
+                                 Style="{StaticResource NavigationItemStyle}">
+                        <StackPanel Orientation="Horizontal"><TextBlock Width="22" FontFamily="Segoe Fluent Icons" Text="&#xE774;" /><TextBlock Text="UDP 通信" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton Command="{Binding NavigateCommand}"
+                                 CommandParameter="LogView"
+                                 GroupName="Navigation"
+                                 Style="{StaticResource NavigationItemStyle}">
+                        <StackPanel Orientation="Horizontal"><TextBlock Width="22" FontFamily="Segoe Fluent Icons" Text="&#xE9D9;" /><TextBlock Text="通信日志" /></StackPanel>
+                    </RadioButton>
                 </StackPanel>
             </DockPanel>
         </Border>
 
-        <Border Grid.Column="1" Padding="28">
+        <Border Grid.Column="1" Background="{StaticResource CanvasBrush}">
             <ContentControl prism:RegionManager.RegionName="ContentRegion" />
         </Border>
     </Grid>
