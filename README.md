@@ -31,14 +31,20 @@
 
 ## 运行环境
 
-- Windows 10 或 Windows 11
-- .NET 8 SDK
+- Windows 10 或 Windows 11 x64
+- .NET 8 SDK（仅源码运行需要）
 
 ## 获取方式
 
-当前尚未发布 GitHub Release。发布后会在仓库的 Releases 页面提供可直接运行的版本。
+### 便携版
 
-现阶段可通过源码构建运行：
+从 [v0.1.0 Release](https://github.com/ArturiaGit/Arturia.NetAssistant/releases/tag/v0.1.0) 下载 [Arturia.NetAssistant-v0.1.0-win-x64.zip](https://github.com/ArturiaGit/Arturia.NetAssistant/releases/download/v0.1.0/Arturia.NetAssistant-v0.1.0-win-x64.zip)，解压后直接运行 `Arturia.NetAssistant.exe`。
+
+该便携包为 Windows x64 自包含版本，无需预先安装 .NET 运行时。
+
+### 源码运行
+
+如需从源码运行，请安装 .NET 8 SDK 后执行：
 
 ```powershell
 dotnet build Arturia.NetAssistant.sln
