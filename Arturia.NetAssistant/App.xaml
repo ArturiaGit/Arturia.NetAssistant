@@ -1,0 +1,7 @@
+﻿<Application x:Class="Arturia.NetAssistant.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Arturia.NetAssistant"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources />
+</Application>
