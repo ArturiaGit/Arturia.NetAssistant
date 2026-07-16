@@ -1,0 +1,45 @@
+<UserControl x:Class="Arturia.NetAssistant.Views.LogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:prism="http://prismlibrary.com/"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+    <Grid Margin="32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,22">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Style="{StaticResource PageCaptionStyle}" Text="记录" />
+                <TextBlock Style="{StaticResource PageTitleStyle}" Text="通信日志" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                <Button Margin="0,0,8,0"
+                        Command="{Binding CopyCommand}"
+                        Content="复制内容"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+                <Button Command="{Binding ClearCommand}"
+                        Content="清空日志"
+                        Style="{StaticResource SecondaryButtonStyle}" />
+            </StackPanel>
+        </Grid>
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Entries}"
+                  SelectedItem="{Binding SelectedEntry}"
+                  Style="{StaticResource LogGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="132" Binding="{Binding Timestamp, StringFormat=HH:mm:ss.fff}" Header="时间" />
+                <DataGridTextColumn Width="72" Binding="{Binding Protocol}" ElementStyle="{StaticResource LogProtocolTextStyle}" Header="协议" />
+                <DataGridTextColumn Width="72" Binding="{Binding Direction}" ElementStyle="{StaticResource LogDirectionTextStyle}" Header="方向" />
+                <DataGridTextColumn Width="180" Binding="{Binding Endpoint}" Header="端点" />
+                <DataGridTextColumn Width="*" Binding="{Binding Content}" Header="内容" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
