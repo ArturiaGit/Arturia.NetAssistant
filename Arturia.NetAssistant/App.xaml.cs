@@ -1,5 +1,6 @@
 using Arturia.NetAssistant.ViewModels;
 using Arturia.NetAssistant.Views;
+using Arturia.NetAssistant.Services;
 using Prism.DryIoc;
 using Prism.Ioc;
 using Prism.Navigation.Regions;
@@ -18,6 +19,8 @@ public partial class App : PrismApplication
     {
         containerRegistry.Register<ShellViewModel>();
         containerRegistry.Register<LogViewModel>();
+        containerRegistry.Register<TcpClientService>();
+        containerRegistry.Register<TcpClientViewModel>();
         containerRegistry.RegisterForNavigation<TcpClientView>();
         containerRegistry.RegisterForNavigation<TcpServerView>();
         containerRegistry.RegisterForNavigation<UdpView>();
