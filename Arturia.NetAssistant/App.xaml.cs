@@ -18,7 +18,7 @@ public partial class App : PrismApplication
     protected override void RegisterTypes(IContainerRegistry containerRegistry)
     {
         containerRegistry.Register<ShellViewModel>();
-        containerRegistry.Register<LogViewModel>();
+        containerRegistry.RegisterSingleton<LogViewModel>();
         containerRegistry.Register<TcpClientService>();
         containerRegistry.Register<TcpClientViewModel>();
         containerRegistry.Register<TcpServerService>();
@@ -34,6 +34,7 @@ public partial class App : PrismApplication
     protected override void OnInitialized()
     {
         base.OnInitialized();
+        Container.Resolve<LogViewModel>();
         Container.Resolve<IRegionManager>()
             .RequestNavigate(ShellViewModel.ContentRegionName, nameof(TcpClientView));
     }
