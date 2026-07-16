@@ -21,6 +21,8 @@ public partial class App : PrismApplication
         containerRegistry.Register<LogViewModel>();
         containerRegistry.Register<TcpClientService>();
         containerRegistry.Register<TcpClientViewModel>();
+        containerRegistry.Register<TcpServerService>();
+        containerRegistry.Register<TcpServerViewModel>();
         containerRegistry.RegisterForNavigation<TcpClientView>();
         containerRegistry.RegisterForNavigation<TcpServerView>();
         containerRegistry.RegisterForNavigation<UdpView>();
