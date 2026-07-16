@@ -3,42 +3,55 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True">
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32">
+            <TextBlock Style="{StaticResource PageCaptionStyle}" Text="监听" />
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="TCP 服务端" />
+            <Border Style="{StaticResource StatusBannerStyle}"
+                    Background="{Binding Status, Converter={StaticResource StatusBrushConverter}, ConverterParameter=Background}">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="8" Height="8" Margin="0,0,8,0"
+                             Fill="{Binding Status, Converter={StaticResource StatusBrushConverter}, ConverterParameter=Accent}" />
+                    <TextBlock Foreground="{Binding Status, Converter={StaticResource StatusBrushConverter}, ConverterParameter=Accent}"
+                               Text="{Binding Status}" />
+                </StackPanel>
+            </Border>
 
-        <TextBlock FontSize="24" FontWeight="SemiBold" Text="TCP 服务端" />
+            <Border Style="{StaticResource PanelBorderStyle}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource PanelTitleStyle}" Text="监听设置" />
+                    <TextBlock Margin="0,5,0,16" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" Text="接受一个客户端连接并进行文本收发" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,10,0">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="监听端口" />
+                            <TextBox Style="{StaticResource InputTextBoxStyle}" Text="{Binding Port, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Margin="0,22,8,0" Command="{Binding StartCommand}" Content="开始监听" Style="{StaticResource PrimaryButtonStyle}" />
+                        <Button Grid.Column="2" Margin="0,22,0,0" Command="{Binding StopCommand}" Content="停止监听" Style="{StaticResource DangerButtonStyle}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
 
-        <Grid Grid.Row="1" Margin="0,20,0,16">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <TextBox Margin="0,0,8,0" Text="{Binding Port, UpdateSourceTrigger=PropertyChanged}" />
-            <Button Grid.Column="1" Margin="0,0,8,0" Command="{Binding StartCommand}" Content="开始监听" />
-            <Button Grid.Column="2" Command="{Binding StopCommand}" Content="停止监听" />
-        </Grid>
-
-        <Grid Grid.Row="2">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <TextBlock Foreground="#5F6368" Text="{Binding Status}" />
-            <TextBox Grid.Row="1"
-                     Margin="0,12,0,12"
-                     AcceptsReturn="True"
-                     Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}"
-                     VerticalScrollBarVisibility="Auto" />
-            <Button Grid.Row="2"
-                    HorizontalAlignment="Right"
-                    Command="{Binding SendCommand}"
-                    Content="发送文本" />
-        </Grid>
-    </Grid>
+            <Border Style="{StaticResource PanelBorderStyle}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource PanelTitleStyle}" Text="发送消息" />
+                    <TextBlock Margin="0,5,0,16" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" Text="向当前已连接客户端发送 UTF-8 文本" />
+                    <TextBox Style="{StaticResource MessageTextBoxStyle}"
+                             AcceptsReturn="True"
+                             Text="{Binding Message, UpdateSourceTrigger=PropertyChanged}"
+                             VerticalScrollBarVisibility="Auto" />
+                    <Button Margin="0,14,0,0"
+                            HorizontalAlignment="Right"
+                            Command="{Binding SendCommand}"
+                            Content="发送文本"
+                            Style="{StaticResource PrimaryButtonStyle}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>
