@@ -17,6 +17,7 @@ public partial class App : PrismApplication
     protected override void RegisterTypes(IContainerRegistry containerRegistry)
     {
         containerRegistry.Register<ShellViewModel>();
+        containerRegistry.Register<LogViewModel>();
         containerRegistry.RegisterForNavigation<TcpClientView>();
         containerRegistry.RegisterForNavigation<TcpServerView>();
         containerRegistry.RegisterForNavigation<UdpView>();

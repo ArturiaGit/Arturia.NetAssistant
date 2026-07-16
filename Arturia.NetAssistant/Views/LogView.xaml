@@ -1,8 +1,40 @@
 <UserControl x:Class="Arturia.NetAssistant.Views.LogView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StackPanel>
-        <TextBlock FontSize="24" FontWeight="SemiBold" Text="通信日志" />
-        <TextBlock Margin="0,8,0,0" Foreground="#5F6368" Text="等待通信记录" />
-    </StackPanel>
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:prism="http://prismlibrary.com/"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Margin="0,0,0,16">
+            <TextBlock VerticalAlignment="Center"
+                       FontSize="24"
+                       FontWeight="SemiBold"
+                       Text="通信日志" />
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <Button Margin="0,0,8,0"
+                        Command="{Binding CopyCommand}"
+                        Content="复制内容" />
+                <Button Command="{Binding ClearCommand}" Content="清空日志" />
+            </StackPanel>
+        </DockPanel>
+
+        <DataGrid Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  ItemsSource="{Binding Entries}"
+                  SelectedItem="{Binding SelectedEntry}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="150" Binding="{Binding Timestamp, StringFormat=HH:mm:ss.fff}" Header="时间" />
+                <DataGridTextColumn Width="80" Binding="{Binding Protocol}" Header="协议" />
+                <DataGridTextColumn Width="80" Binding="{Binding Direction}" Header="方向" />
+                <DataGridTextColumn Width="180" Binding="{Binding Endpoint}" Header="端点" />
+                <DataGridTextColumn Width="*" Binding="{Binding Content}" Header="内容" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
 </UserControl>
